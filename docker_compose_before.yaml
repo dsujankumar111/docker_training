@@ -1,0 +1,16 @@
+services:
+  backend:
+    image: my-api:v1
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_HOST=db
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_PASSWORD=secretpass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
