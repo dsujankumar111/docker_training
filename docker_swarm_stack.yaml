@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  web:
+    image: my-web-app:v1
+    ports:
+      - "8080:80"          # Exposes port 8080 across all cluster nodes
+    deploy:
+      replicas: 3          # Runs 3 identical containers
+      update_config:
+        parallelism: 1     # Updates 1 container at a time
+        delay: 10s
+      restart_policy:
+        condition: on-failure
