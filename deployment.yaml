@@ -1,0 +1,37 @@
+# 1. Manages the Pod replicas & rolling updates
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deployment
+spec:
+  replicas: 3              # Runs 3 identical Pods
+  selector:
+    matchLabels:
+      app: web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1    # Updates 1 Pod at a time
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: my-web-app:v1
+          ports:
+            - containerPort: 80
+---
+# 2. Manages networking & load balancing to the Pods
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service
+spec:
+  type: LoadBalancer       # Exposes the app externally
+  selector:
+    app: web               # Routes traffic to Pods with label "app: web"
+  ports:
+    - port: 8080           # External port
+      targetPort: 80       # Container port
